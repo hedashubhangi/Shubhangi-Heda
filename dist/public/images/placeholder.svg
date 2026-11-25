@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500" role="img" aria-label="Placeholder image">
+  <defs>
+    <pattern id="h" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="20" height="20" fill="#F3F0E6"/>
+      <rect width="10" height="20" fill="#E9E5D8"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="500" fill="url(#h)"/>
+  <text x="400" y="258" text-anchor="middle" font-family="monospace" font-size="28" fill="#5B6474">[Replace with your photo]</text>
+</svg>
