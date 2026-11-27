@@ -39,7 +39,7 @@
       <section id="top" class="hero">
         <div class="hero-text">
           <p class="eyebrow">Entry 000 · About the engineer</p>
-          <h1>I build things, test them, break them, and build them better.</h1>
+          <h1>I build things, test them, break them, and <span class="mark">build them better.</span></h1>
           <p class="lead">I'm a 10th grader in Cypress, TX, and an aspiring engineer who loves innovation, technology, and problem-solving. This notebook documents my projects: what I tried, what failed, and what I learned.</p>
           <div class="button-row">
             <a class="btn btn-solid" href="#web">See my projects</a>
@@ -51,9 +51,9 @@
           <dl>
             <div><dt>Grade</dt><dd>10 · Class of 2029</dd></div>
             <div><dt>Focus</dt><dd>Engineering</dd></div>
-            <div><dt>Building now</dt><dd>[Current project]</dd></div>
-            <div><dt>Learning</dt><dd>[Tool or language]</dd></div>
-            <div><dt>Projects logged</dt><dd>[#]</dd></div>
+            <div><dt>Building now</dt><dd>FTC Robot</dd></div>
+            <div><dt>Learning</dt><dd>CAD</dd></div>
+            <div><dt>Projects logged</dt><dd>8+</dd></div>
           </dl>
         </aside>
       </section>
@@ -162,17 +162,19 @@
           <li><span>4 Iterate</span>Rebuild for tournament day</li>
         </ol>
         <div class="stack">
-          <article class="entry">
-            <img src="public/images/placeholder.svg" alt="Photo of our wooden tower build" loading="lazy">
+          <!-- The whole card is a link to video.html, which plays the Globals video -->
+          <a class="entry entry-link" href="video.html">
+            <img src="public/images/tower.JPG" alt="Our 30-gram wooden tower build" loading="lazy">
             <div>
               <p class="meta">Engineering Challenge · Globals Qualifier</p>
               <h3>A 30-gram tower that held 1,100 pounds</h3>
               <p><strong>The build:</strong> A wooden tower weighing just 30 g that held 1,100 lb, more than 16,000 times its own weight.</p>
               <p><strong>Outcome:</strong> Placed 3rd in Washington state and represented Washington at Global Finals.</p>
+              <p class="watch-hint">&#9654; Click to watch video!</p>
             </div>
-          </article>
+          </a>
           <article class="entry">
-            <img src="public/images/placeholder.svg" alt="Photo of our DI pinball machine and roller coaster builds" loading="lazy">
+            <img src="public/images/roller.JPG" alt="Our DI roller coaster build" loading="lazy">
             <div>
               <p class="meta">Other DI challenges</p>
               <h3>Pinball machine &amp; roller coaster</h3>
@@ -225,22 +227,25 @@
         <p class="section-intro">Where I've put my builds in front of judges.</p>
         <div class="table-wrap">
           <table>
-            <thead><tr><th scope="col">Competition</th><th scope="col">Event</th><th scope="col">Result</th></tr></thead>
+            <thead><tr><th scope="col">Competition</th><th scope="col">Award</th><th scope="col">Details</th></tr></thead>
             <tbody>
-              <tr><td>Destination Imagination</td><td>Engineering Challenge</td><td>Globals Qualifier · 3rd in WA state</td></tr>
-              <tr><td>VEX IQ Robotics</td><td>Robot design &amp; programming</td><td>State Finalist · represented Katy ISD</td></tr>
-              <tr><td>FBLA</td><td>Website Coding &amp; Development</td><td>State Finalist · 2nd at Area</td></tr>
-              <tr><td>TSA</td><td>Webmaster</td><td>5th at Area</td></tr>
-              <tr><td>TSA</td><td>Data Science &amp; Analytics</td><td>5th at Area</td></tr>
+              <tr><td>Destination Imagination</td><td>Globals Qualifier · 3rd in WA state</td><td>Engineering Challenge</td></tr>
+              <tr><td>VEX IQ Robotics</td><td>State Finalist · Represented Katy ISD</td><td>Robot Design &amp; Programming</td></tr>
+              <tr><td>FBLA</td><td>State Finalist · 2nd at Area</td><td>Website Coding &amp; Development</td></tr>
+              <tr><td>TSA</td><td>5th at Area</td><td>Webmaster</td></tr>
+              <tr><td>TSA</td><td>5th at Area</td><td>Data Science &amp; Analytics</td></tr>
+              <tr><td>MST</td><td>1st Place</td><td>Number Sense, Calculator &amp; Mathematics</td></tr>
+              <tr><td>Reflections</td><td>MISD Area Winner · State Qualifier</td><td>Literature</td></tr>
             </tbody>
           </table>
         </div>
       </section>
 
       <!-- ========== 05 ABOUT ========== -->
-      <section id="about" class="section about">
+      <section id="about" class="section">
+        <h2><span class="num">05 /</span> Why Engineering</h2>
+        <div class="about">
         <div>
-          <h2><span class="num">05 /</span> Why Engineering</h2>
           <p class="lead">I'm drawn to engineering because I like turning problems into things that work, whether that's a 30-gram tower, a robot, or a web app that helps students find what they lost. I want to keep creating solutions with real impact, and one day launch my own STEM-focused business.</p>
           <h3>What I bring to a team</h3>
           <ul class="awards">
@@ -252,8 +257,9 @@
         </div>
         <aside class="toolbox">
           <h3>Toolbox</h3>
-          <ul class="tags tags-light"><li>Web development</li><li>React</li><li>Next.js</li><li>Node.js</li><li>MongoDB</li><li>HTML/CSS/JS</li><li>Robotics programming</li><li>Basic CAD</li><li>Data analysis</li><li>STEM research</li><li>MS Office</li></ul>
+          <ul class="tags"><li>Web development</li><li>React</li><li>Next.js</li><li>Node.js</li><li>MongoDB</li><li>HTML/CSS/JS</li><li>Robotics programming</li><li>Basic CAD</li><li>Data analysis</li><li>STEM research</li><li>MS Office</li></ul>
         </aside>
+        </div>
       </section>
 
       <!-- ========== CONTACT ========== -->
@@ -261,13 +267,9 @@
         <h2><span class="num">06 /</span> Get in touch</h2>
         <p class="section-intro">Mentor, teacher, or program lead? Let's talk.</p>
         <div class="contact-list">
-          <a class="contact-item" href="mailto:heda.shubhangi@gmail.com">
+          <a class="contact-item" href="mailto:info@hedashubhangi.com">
             <span class="meta">Email</span>
-            <span class="contact-value">heda.shubhangi@gmail.com</span>
-          </a>
-          <a class="contact-item" href="tel:+16469912131">
-            <span class="meta">Phone</span>
-            <span class="contact-value">646-991-2131</span>
+            <span class="contact-value">info@hedashubhangi.com</span>
           </a>
         </div>
       </section>

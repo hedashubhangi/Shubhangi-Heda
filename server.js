@@ -15,6 +15,7 @@ const contentTypes = {
   '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg',
   '.pdf': 'application/pdf',
+  '.mp4': 'video/mp4',
 };
 
 const server = http.createServer((request, response) => {
@@ -51,17 +52,40 @@ const server = http.createServer((request, response) => {
       return;
     }
 
-    response.writeHead(200, {
-      'Content-Length': stats.size,
-      'Content-Type': contentTypes[path.extname(requestedPath).toLowerCase()] || 'application/octet-stream',
-    });
+    const type = contentTypes[path.extname(requestedPath).toLowerCase()] || 'application/octet-stream';
+
+    // Browsers ask for videos in pieces ("Range" requests) so they can start playing and skip around
+    let start = 0;
+    let end = stats.size - 1;
+    const range = /^bytes=(\d*)-(\d*)$/.exec(request.headers.range || '');
+    if (range && (range[1] || range[2])) {
+      if (range[1]) {
+        start = Number(range[1]);
+        if (range[2]) end = Math.min(Number(range[2]), end);
+      } else {
+        start = Math.max(0, stats.size - Number(range[2]));
+      }
+      if (start > end) {
+        response.writeHead(416, { 'Content-Range': `bytes */${stats.size}` });
+        response.end();
+        return;
+      }
+      response.writeHead(206, {
+        'Content-Range': `bytes ${start}-${end}/${stats.size}`,
+        'Content-Length': end - start + 1,
+        'Content-Type': type,
+        'Accept-Ranges': 'bytes',
+      });
+    } else {
+      response.writeHead(200, { 'Content-Length': stats.size, 'Content-Type': type, 'Accept-Ranges': 'bytes' });
+    }
 
     if (request.method === 'HEAD') {
       response.end();
       return;
     }
 
-    const file = fs.createReadStream(requestedPath);
+    const file = fs.createReadStream(requestedPath, { start, end });
     file.on('error', (error) => {
       console.error(`Unable to serve ${requestedPath}:`, error);
       response.destroy(error);

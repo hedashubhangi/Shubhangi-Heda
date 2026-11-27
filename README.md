@@ -41,8 +41,8 @@ public/
 
 ## Contact info
 
-The email and phone number are in the `CONTACT` section near the bottom of `index.html`.
-Change both the visible text and the `mailto:` / `tel:` link if they ever change.
+The email address is in the `CONTACT` section near the bottom of `index.html`.
+Change both the visible text and the `mailto:` link if it ever changes.
 
 ## Publishing (free options)
 

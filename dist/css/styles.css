@@ -114,7 +114,6 @@ h1, h2, h3 { line-height: 1.15; }
 
 .tags { list-style: none; padding: 0; margin: 12px 0 16px; display: flex; flex-wrap: wrap; gap: 6px; font-family: var(--mono); font-size: 12px; }
 .tags li { border: 1px solid var(--ink); padding: 3px 8px; }
-.tags-light li { border-color: var(--paper); }
 .links { display: flex; gap: 20px; font-weight: 600; font-size: 15px; }
 .links a { padding: 10px 0; }
 
@@ -158,6 +157,11 @@ h1, h2, h3 { line-height: 1.15; }
 .entry h3 { margin: 8px 0 10px; font-size: 22px; }
 .entry p { margin: 0 0 8px; font-size: 15px; line-height: 1.6; }
 .entry .meta { margin: 0; }
+/* DI card that opens the Globals video */
+.entry-link { color: var(--ink); text-decoration: none; cursor: pointer; }
+.entry-link:hover { color: var(--ink); }
+.watch-hint { margin-top: 12px !important; font-family: var(--mono); font-size: 13px !important; font-weight: 600; color: var(--accent); letter-spacing: 0.04em; }
+.entry-link:hover .watch-hint { text-decoration: underline; text-underline-offset: 4px; }
 
 /* ---------- Lab table ---------- */
 .table-wrap { background: var(--card); border: 2px solid var(--ink); overflow-x: auto; }
@@ -168,12 +172,17 @@ tr:last-child td { border-bottom: 0; }
 .mono { font-family: var(--mono); }
 
 /* ---------- About ---------- */
-.about { display: flex; flex-wrap: wrap; gap: 40px; }
+#about h2 { margin-bottom: 28px; }
+.about { display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start; }
 .about > div { flex: 999 1 460px; min-width: 0; }
-.about h3 { margin: 28px 0 12px; font-size: 18px; }
-.awards { margin: 0; padding-left: 20px; font-size: 16px; line-height: 1.9; }
-.toolbox { flex: 1 1 300px; background: var(--ink); color: var(--paper); padding: 28px; align-self: flex-start; }
-.toolbox h3 { margin: 0 0 16px; font-size: 20px; }
+.about .lead { margin-bottom: 0; }
+.about h3 { margin: 32px 0 14px; font-family: var(--mono); font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); }
+/* "What I bring to a team": 2 x 2 grid of boxes */
+.awards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 12px; max-width: 620px; }
+.awards li { display: flex; align-items: center; background: var(--card); border: 2px solid var(--ink); padding: 14px 16px; font-size: 15px; font-weight: 500; }
+.toolbox { flex: 1 1 300px; background: var(--card); color: var(--ink); border: 2px solid var(--ink); padding: 28px; box-shadow: 6px 6px 0 var(--ink); }
+.about .toolbox h3 { margin: 0 0 4px; font-family: var(--sans); font-size: 20px; font-weight: 700; text-transform: none; letter-spacing: 0; color: var(--ink); }
+.toolbox .tags { margin-bottom: 0; }
 
 /* ---------- Contact ---------- */
 .contact-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; max-width: 760px; }
@@ -184,6 +193,47 @@ tr:last-child td { border-bottom: 0; }
 .contact-item .meta { text-transform: uppercase; letter-spacing: 0.08em; }
 .contact-value { font-size: 20px; font-weight: 600; overflow-wrap: anywhere; }
 .contact-item:hover { border-color: var(--accent); box-shadow: 6px 6px 0 var(--accent); color: var(--accent); }
+
+/* ---------- Finishing touches ----------
+   Uses only the site's existing pieces (orange accent, mono labels, offset shadow)
+   so every box and label follows the same rules. Delete this block to undo. */
+
+/* Every box gets the same offset shadow */
+.card, .entry, .process, .table-wrap, .awards li, .toolbox { box-shadow: 6px 6px 0 var(--ink); }
+
+/* Boxes you can point at lift slightly and the shadow turns orange, like the email card */
+.card, .entry, .slide, .awards li, .toolbox, .contact-item { transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease; }
+.card:hover, .entry:hover, .slide:hover, .awards li:hover, .contact-item:hover { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--accent); }
+
+/* Small labels above titles: orange mono capitals, like "Entry 000" in the hero */
+.card-pad .meta, .entry .meta, .slide-body .meta, .contact-item .meta, .spec-title {
+  color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; font-size: 12px;
+}
+.slide-body .meta { text-transform: none; letter-spacing: 0.02em; }   /* website addresses stay lowercase */
+
+/* Hero headline: last words in the accent color */
+.hero h1 .mark { color: var(--accent); }
+
+/* Tags fill in on hover */
+.tags li { transition: background-color 0.15s ease, color 0.15s ease; }
+.tags li:hover { background: var(--ink); color: var(--paper); }
+
+/* Awards table: competition names bold, awards in the accent color */
+td:first-child { font-weight: 600; }
+td:nth-child(2) { color: var(--accent); font-weight: 500; }
+tbody tr { transition: background-color 0.15s ease; }
+tbody tr:hover { background: var(--paper); }
+
+/* Lists of points get orange markers */
+.awards li::before { content: '\2192'; margin-right: 10px; font-family: var(--mono); color: var(--accent); }
+
+/* Buttons nudge up on hover, same direction as the cards */
+.btn { transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.15s ease; }
+.btn:hover { transform: translate(-2px, -2px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .card:hover, .entry:hover, .slide:hover, .awards li:hover, .contact-item:hover, .btn:hover { transform: none; }
+}
 
 /* ---------- Footer ---------- */
 .site-footer { padding: 24px 0 40px; border-top: 2px solid var(--ink); font-family: var(--mono); font-size: 13px; color: var(--muted); }
@@ -204,6 +254,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
   .process li { border-right: 0; border-bottom: 1px solid var(--ink); }
   .process li:last-child { border-bottom: 0; }
   .entry img { flex-basis: 100%; width: 100%; height: 200px; }
+  .awards { grid-template-columns: 1fr; }
   .carousel { gap: 8px; }
   .carousel-btn { width: 40px; height: 40px; font-size: 16px; }
   .slide { flex-basis: 100%; }
@@ -212,3 +263,9 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
   .slide-body h3 { font-size: 22px; }
   .carousel-footer { padding: 0 48px; }
 }
+
+/* ---------- Video page (video.html) ---------- */
+.video-page { padding: 40px 0 64px; }
+.video-page h1 { margin: 16px 0 16px; font-size: clamp(30px, 5vw, 44px); line-height: 1.1; letter-spacing: -0.02em; }
+.video-frame { background: var(--ink); border: 2px solid var(--ink); box-shadow: 6px 6px 0 var(--accent); }
+.video-frame video { display: block; width: 100%; height: min(62vh, 640px); background: var(--ink); }

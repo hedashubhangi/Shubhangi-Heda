@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Globals Tower Video | Shubhangi Heda</title>
+  <meta name="description" content="Video of Shubhangi Heda's Destination Imagination team's 30-gram tower holding 1,100 pounds.">
+  <link rel="icon" href="public/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="container">
+    <header class="site-header">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">SH</span>
+        <span class="brand-name">Shubhangi Heda</span>
+      </a>
+      <a class="btn btn-outline" href="index.html#di">&#8592; Back to portfolio</a>
+    </header>
+
+    <main class="video-page">
+      <p class="eyebrow">Destination Imagination · Engineering Challenge</p>
+      <h1>A 30-gram tower that held 1,100 pounds</h1>
+      <p class="section-intro">Our wooden tower weighed just 30 g and held 1,100 lb, more than 16,000 times its own weight. We placed 3rd in Washington state and went on to Global Finals.</p>
+      <div class="video-frame">
+        <!-- EDIT: the video file lives in public/images/ -->
+        <video src="public/images/globals.mp4" poster="public/images/tower.JPG" controls autoplay playsinline preload="metadata">
+          Your browser can't play this video. <a href="public/images/globals.mp4">Download it instead</a>.
+        </video>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      © <span id="year">2026</span> Shubhangi Heda · Built by me with HTML, CSS &amp; JavaScript
+    </footer>
+  </div>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
