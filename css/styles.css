@@ -111,6 +111,8 @@ h1, h2, h3 { line-height: 1.15; }
 .card h3 { margin: 0 0 10px; font-size: 21px; }
 .card p { margin: 0 0 6px; font-size: 15px; line-height: 1.55; }
 .card-pad .meta { margin-bottom: 14px; }
+.role-bullets { margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.55; }
+.role-bullets li + li { margin-top: 8px; }
 
 .tags { list-style: none; padding: 0; margin: 12px 0 16px; display: flex; flex-wrap: wrap; gap: 6px; font-family: var(--mono); font-size: 12px; }
 .tags li { border: 1px solid var(--ink); padding: 3px 8px; }
